@@ -1,0 +1,67 @@
+{
+  "name": "dsh-plugin-auto-update",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Automatically updates the profile's installed plugins to newer compatible releases.",
+  "license": "MIT",
+  "author": "SocratesMing (https://github.com/SocratesMing)",
+  "homepage": "https://github.com/SocratesMing/dsh-plugin-auto-update#readme",
+  "bugs": {
+    "url": "https://github.com/SocratesMing/dsh-plugin-auto-update/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SocratesMing/dsh-plugin-auto-update.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "PUBLISHING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin",
+    "auto-update",
+    "plugin-manager"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.20.0"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Automatic plugin updates",
+    "description": "Updates third-party profile bundles to their newest compatible stable release and official profile bundles to the exact version the running DSH offers, without opening each plugin. Runs 30 seconds after the plugin starts, then every 6 hours by default. Run /plugin-update in a session to update now, /plugin-update check to preview without installing, or /plugin-update status to see the last completed pass. Third-party bundles skip prereleases by default; official targets follow the running DSH version. Skips deprecated or incompatible releases, installation-shipped bundles, Git-installed copies, and local link installations. Never approves package build scripts. Applies only to the current profile; change the check interval on the bundle's page in Plugins, and adjust its other settings through the profile's cordis.patch.yml ($DSH_HOME/profiles/<profile>/cordis.patch.yml)."
+  }
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: plugin-auto-update
+      name: dsh-plugin-auto-update
