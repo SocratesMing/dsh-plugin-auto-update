@@ -5,7 +5,7 @@ import { formatLastRun, formatReport, runUpdatePass } from './lib/update.js'
 export { Config }
 
 /** @type {string} */
-export const name = 'dsh-plugin-auto-update'
+export const name = '@suzumu888/dsh-plugin-auto-update'
 export const inject = ['pluginManager']
 
 const TIMING_FIELDS = new Set(['checkOnStart', 'initialDelaySeconds', 'intervalMinutes'])

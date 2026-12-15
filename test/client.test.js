@@ -15,7 +15,7 @@ function loadClient() {
     },
   }
   vm.runInNewContext(SOURCE, { window, console, setTimeout, clearTimeout }, { filename: 'client.js' })
-  assert.equal(registration?.id, 'dsh-plugin-auto-update')
+  assert.equal(registration?.id, '@suzumu888/dsh-plugin-auto-update')
 
   const React = {
     createElement: () => null,
@@ -87,7 +87,7 @@ test('client registers the bundle configuration card and config form namespace',
   assert.equal(slotRegistrations.length, 1)
   assert.deepEqual({ ...slotRegistrations[0].options }, {
     name: 'plugins.bundle.config',
-    key: 'dsh-plugin-auto-update',
+    key: '@suzumu888/dsh-plugin-auto-update',
     locale: 'dsh-plugin-auto-update-config',
   })
   assert.equal(typeof slotRegistrations[0].component, 'function')

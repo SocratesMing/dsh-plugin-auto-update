@@ -3,12 +3,12 @@
  * from the bundle's page in the Plugins tab. Values are read and written through the Host settings form service.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-plugin-auto-update',
+  id: '@suzumu888/dsh-plugin-auto-update',
   factory(require) {
     const React = require('react')
     const { createElement: h, useEffect, useState, useSyncExternalStore } = React
 
-    const PACKAGE_NAME = 'dsh-plugin-auto-update'
+    const PACKAGE_NAME = '@suzumu888/dsh-plugin-auto-update'
     const ROW_ID = 'plugin-auto-update'
     const LOCALE_NAMESPACE = 'dsh-plugin-auto-update-config'
     const SLOT_NAME = 'plugins.bundle.config'

@@ -5,8 +5,8 @@
 ## Quick steps (English)
 
 1. Push this directory to a public GitHub repository and add the `dsh-plugin` topic. The package metadata and MIT license are already in place.
-2. Run `npm login`, `npm pack --dry-run`, `npm publish --access public`, and verify the published version with `npm view dsh-plugin-auto-update version`.
-3. Install `dsh-plugin-auto-update@1.1.0` in a clean profile and check the configuration card in **Plugins**.
+2. Run `npm login`, `npm pack --dry-run`, `npm publish --access public`, and verify the published version with `npm view @suzumu888/dsh-plugin-auto-update version`.
+3. Install `@suzumu888/dsh-plugin-auto-update@1.1.0` in a clean profile and check the configuration card in **Plugins**.
 4. Fork `awesome-dsh-plugin/awesome-dsh-plugin`, add `data/plugins/<owner>__<repo>.yml` using the template below, and open a pull request.
 5. For private distribution, host the index JSON yourself instead of submitting the community catalog.
 
@@ -22,7 +22,7 @@ The Chinese sections below contain the complete details and templates.
    - 执行 `npm pack --dry-run` 检查实际打包文件清单。
 3. 给仓库加上 GitHub topic `dsh-plugin`。社区收录指南要求仓库有真实可用的代码，并通常要求仓库创建满一天后再提交；具体以提交时的 `contributing.md` 与 CI 为准。
 
-发布前可用 `npm view dsh-plugin-auto-update version` 检查包名是否已被占用。若改为带 scope 的名称（如 `@yourname/dsh-plugin-auto-update`），需要同步修改 `package.json` 的 `name`、`cordis.patch.yml` 中本插件的 `name`、`lib/update.js` 的 `SELF_NAME`、`index.js` 的 `name` 导出、`client.js` 顶层的注册 `id` 和 `PACKAGE_NAME`、测试中的名称断言，以及 README/本说明中的示例名称。
+本仓库的 npm 包名是 `@suzumu888/dsh-plugin-auto-update`，GitHub 仓库名仍是 `dsh-plugin-auto-update`。npm 曾以“与现有包 `dsh-plugin-autoupdate` 过于相似”为由拒绝不带 scope 的包名，因此使用 npm 账号的 scope。若后续修改 scope，需要同步修改 `package.json` 的 `name`、`cordis.patch.yml` 中本插件的 `name`、`lib/update.js` 的 `SELF_NAME`、`index.js` 的 `name` 导出、`client.js` 顶层的注册 `id` 和 `PACKAGE_NAME`、测试中的名称断言，以及 README/本说明中的示例名称。
 
 ## 2. 发布到 npm
 
@@ -32,19 +32,19 @@ The Chinese sections below contain the complete details and templates.
 npm login
 npm pack --dry-run
 npm publish --access public
-npm view dsh-plugin-auto-update version
+npm view @suzumu888/dsh-plugin-auto-update version
 ```
 
-发布后，用户可以在 DSH 的 **插件（Plugins）** 页面添加 `dsh-plugin-auto-update`，Discover 索引也才能为这个包列出可安装版本。若 npm 侧配置了发布冷却期（例如 pnpm 的 `minimumReleaseAge`），刚发布的版本可能需要过一段时间才能被普通安装；测试时可先指定精确版本 `dsh-plugin-auto-update@1.1.0`。
+发布后，用户可以在 DSH 的 **插件（Plugins）** 页面添加 `@suzumu888/dsh-plugin-auto-update`，Discover 索引也才能为这个包列出可安装版本。若 npm 侧配置了发布冷却期（例如 pnpm 的 `minimumReleaseAge`），刚发布的版本可能需要过一段时间才能被普通安装；测试时可先指定精确版本 `@suzumu888/dsh-plugin-auto-update@1.1.0`。
 
-如果本机是通过 `link:` 路径安装的本地版本，它不会自动更新自身，因为插件管理器只对注册表来源的包提供更新。发布后如果要让它也能自更新，请先在 **插件（Plugins）** 页面移除本地安装，再用 npm 包 `dsh-plugin-auto-update@1.1.0` 重新安装；默认配置 `includeSelf: true` 会把自己排在每轮更新检查的最后。
+如果本机是通过 `link:` 路径安装的本地版本，它不会自动更新自身，因为插件管理器只对注册表来源的包提供更新。发布后如果要让它也能自更新，请先在 **插件（Plugins）** 页面移除本地安装，再用 npm 包 `@suzumu888/dsh-plugin-auto-update@1.1.0` 重新安装；默认配置 `includeSelf: true` 会把自己排在每轮更新检查的最后。
 
 ## 3. 在干净配置档案中验证安装
 
-发布到 npm 之后，在干净的配置档案里安装验证。可以在 DSH 的 **插件（Plugins）** 页面选择添加插件并输入 `dsh-plugin-auto-update@1.1.0`，或使用：
+发布到 npm 之后，在干净的配置档案里安装验证。可以在 DSH 的 **插件（Plugins）** 页面选择添加插件并输入 `@suzumu888/dsh-plugin-auto-update@1.1.0`，或使用：
 
 ```sh
-dsh plugin --profile <profile> add dsh-plugin-auto-update@1.1.0
+dsh plugin --profile <profile> add @suzumu888/dsh-plugin-auto-update@1.1.0
 ```
 
 确认插件能启用、插件页的“更新检查频率”卡片出现，且保存后配置立即生效。

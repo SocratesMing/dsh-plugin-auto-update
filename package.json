@@ -1,5 +1,5 @@
 {
-  "name": "dsh-plugin-auto-update",
+  "name": "@suzumu888/dsh-plugin-auto-update",
   "version": "1.1.0",
   "type": "module",
   "description": "Automatically updates the profile's installed plugins to newer compatible releases.",
